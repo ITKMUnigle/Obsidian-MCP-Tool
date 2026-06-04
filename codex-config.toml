@@ -3,8 +3,8 @@
 # then replace the placeholder vault path/name with your local Obsidian vault.
 
 [mcp_servers.obsidian-mcp]
-command = "node"
-args = ["/absolute/path/to/Obsidian-MCP-Tool/dist/index.js", "--stdio"]
+command = "npx"
+args = ["-y", "@itkmoon/obsidian-mcp", "--stdio"]
 startup_timeout_sec = 20
 tool_timeout_sec = 60
 

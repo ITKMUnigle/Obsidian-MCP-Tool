@@ -43,8 +43,8 @@ npm run build
 {
   "mcpServers": {
     "obsidian-mcp": {
-      "command": "node",
-      "args": ["/absolute/path/to/Obsidian-MCP-Tool/dist/index.js", "--stdio"],
+      "command": "npx",
+      "args": ["-y", "@itkmoon/obsidian-mcp", "--stdio"],
       "env": {
         "OBSIDIAN_VAULT_PATH": "/absolute/path/to/your/obsidian/vault",
         "OBSIDIAN_VAULT_NAME": "Your Vault Name"

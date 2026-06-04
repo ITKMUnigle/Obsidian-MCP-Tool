@@ -1,9 +1,10 @@
 {
   "mcpServers": {
     "obsidian-mcp": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "/absolute/path/to/Obsidian-MCP-Tool/dist/index.js",
+        "-y",
+        "@itkmoon/obsidian-mcp",
         "--stdio"
       ],
       "env": {
