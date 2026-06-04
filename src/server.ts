@@ -1,5 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { readFileSync } from 'node:fs';
 import type { z } from 'zod';
 
 import { ObsidianService } from './services/obsidian.service.js';
@@ -17,6 +18,10 @@ import {
   WriteNoteSchema
 } from './types/index.js';
 import { loadConfig } from './utils/config.js';
+
+const packageInfo = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+  version: string;
+};
 
 type ToolResult = {
   content: Array<{
@@ -55,7 +60,7 @@ export function createServer(): McpServer {
   const obsidianService = new ObsidianService(config);
   const server = new McpServer({
     name: 'obsidian-mcp',
-    version: '1.0.0'
+    version: packageInfo.version
   });
 
   const registerTool = <Schema extends z.ZodObject<any>>(
