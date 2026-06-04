@@ -6,9 +6,17 @@
   "bin": {
     "obsidian-mcp": "dist/index.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "codex-config.toml",
+    "cursor-config.json",
+    "trae-config.json",
+    "cc-config.json"
+  ],
   "type": "module",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/make-bin-executable.mjs",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "start:stdio": "node dist/index.js --stdio",
@@ -30,6 +38,14 @@
   ],
   "author": "ITKMUnigle",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ITKMUnigle/Obsidian-MCP-Tool.git"
+  },
+  "homepage": "https://github.com/ITKMUnigle/Obsidian-MCP-Tool#readme",
+  "bugs": {
+    "url": "https://github.com/ITKMUnigle/Obsidian-MCP-Tool/issues"
+  },
   "engines": {
     "node": ">=18.0.0"
   },
